@@ -56,6 +56,17 @@ abstract class TrackPublication<T extends Track> extends Disposable {
   VideoDimensions? get dimensions => _dimensions;
   VideoDimensions? _dimensions;
 
+  /// The size of each layer the publisher declared for the [Track], in the
+  /// order declared. Empty when it declared none, as an audio track does.
+  ///
+  /// The server sends the smallest layer that covers the size a subscriber
+  /// asks for, so a subscriber that wants a layer at most a given size has to
+  /// ask for one of these.
+  List<VideoDimensions> get layerDimensions => [
+    for (final layer in latestInfo?.layers ?? const <lk_models.VideoLayer>[])
+      VideoDimensions(layer.width, layer.height),
+  ];
+
   bool get subscribed => track != null;
 
   EncryptionType get encryptionType {
